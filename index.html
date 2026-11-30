@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="wordmark" href="#">Mini Store</a>
+    <div class="cart-badge">
+      <span id="cart-count">0</span> in cart
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="products">
+
+      <div class="toolbar">
+        <label class="field" for="search">
+          <span class="field-label">Search</span>
+          <input type="text" id="search" placeholder="Headphones, mug, lamp…" autocomplete="off">
+        </label>
+        <label class="field field-sort" for="sort">
+          <span class="field-label">Sort</span>
+          <select id="sort">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="rating">Highest rated</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="category-buttons" class="category-buttons"></div>
+
+      <p id="no-results" class="no-results" hidden>Nothing matches that search. Try a different word.</p>
+
+      <div id="product-list" class="product-list"></div>
+
+    </section>
+
+    <aside class="cart">
+      <h2 class="cart-heading">Cart</h2>
+
+      <div id="cart-items" class="cart-items"></div>
+      <p id="empty-msg" class="empty-msg">No items yet.</p>
+
+      <div class="cart-footer">
+        <p class="cart-total">
+          <span>Total</span>
+          <span class="cart-total-value">₹<span id="cart-total">0.00</span></span>
+        </p>
+        <button id="checkout-btn" class="checkout-btn" type="button">Place order</button>
+        <p id="checkout-message" class="checkout-message" role="status"></p>
+      </div>
+    </aside>
+  </main>
+
+<script src="script.js" defer></script>
+</body>
+</html>
