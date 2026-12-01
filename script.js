@@ -9,16 +9,54 @@ const products = [
   { id: 8, name: "Desk Lamp",           price: 1299, category: "Home",        rating: 4.1, inStock: true,  emoji: "💡" }
 ];
 
+let searchInput = document.getElementById("search");
+    searchInput.addEventListener('input' , () => {
+      
+      let matches  = products.filter((product)=>{
+        let query = searchInput.value.toLowerCase().trim();
+        if(product.name.toLowerCase().trim().includes(query))
+          return true;
+        
+        return false;
+      
+    });
+    // console.log(matches);
+    renderProducts(matches)
+  });
+
+// const prod = [
+//   { id: 1, name: "Wireless Headphones", price: 2499, category: "Electronics", rating: 4.5, inStock: true,  emoji: "🎧" },
+//   { id: 2, name:  "Smart Watch",         price: 5999, category: "Electronics", rating: 4.7, inStock: false, emoji: "⌚" },
+//   { id: 3, name: "Bluetooth Speaker",   price: 1899, category: "Electronics", rating: 4.3, inStock: true,  emoji: "🔊" },
+// ];
+
+// let prod = products.slice(-7,-1 )
+
 const cart = [];
 
 function renderProducts(p){
-    console.log(p.length);
+    // console.log(p.length);
     let items = document.getElementById("product-list");
-    items.value = p;
-    console.log(items.value)
+    
+    
+    // console.log(items);
+    // items.value = p;
+    // console.log(items.value)
     // let specificItems = document.createElement("p")
-    // items.appendChild(specificItems)
-    // specificItems.innerHTML = `<p>${p}</p>`
-}
+    // // items.appendChild(specificItems)
+    // // specificItems.innerHTML = `<p>${p}</p>`
 
-renderProducts(products)
+    // const cardText =  `<div class="product-card"><p class="product-name">${products[0].name}</p> <p class="product-price">${products[0].price}</p> <p class="product-image">${products[0].emoji}</p> <p class="product-meta">${products[0].category} ${products[0].rating}</p> <button class="add-btn">Add</button> </div>`
+    // console.log(cardText)
+
+    let names = p.map(i => `<div class="product-card"><p class="product-name">${i.name}</p> <p class="product-price">${i.price}</p> <p class="product-image">${i.emoji}</p> <p class="product-meta">${i.category} ${i.rating}</p> <button class="add-btn">Add</button> </div>`)
+    // console.log(names)
+    let newNames = names.join("")
+    // console.log(newNames)
+
+    items.innerHTML = newNames;
+    // console.log(items.innerHTML)
+}
+  
+renderProducts(products);
+// renderProducts(prod);
