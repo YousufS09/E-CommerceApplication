@@ -9,6 +9,34 @@ const products = [
   { id: 8, name: "Desk Lamp",           price: 1299, category: "Home",        rating: 4.1, inStock: true,  emoji: "💡" }
 ];
 
+const allCategories = products.map((p) => p.category);
+// console.log(allCategories);
+let check = allCategories.filter((categoryItem , position) => {
+  // let value = allCategories.indexOf(categoryItem)
+  // console.log(position + " " + categoryItem + " " + value);
+  return allCategories.indexOf(categoryItem) == position;
+  
+  // if(allCategories.indexOf(categoryItem) == )
+  //   return true;
+  
+  // return false;
+});
+// console.log(check);
+let categoryButtons = check.map((item) => `<button class="category-btn" data-category = "${item}">${item}</button>`)
+let c = categoryButtons.join("");
+let category = document.getElementById("category-buttons");
+category.innerHTML = c;
+// console.log(category);
+let category_btns = document.querySelectorAll(".category-btn");
+// console.log(category_btns);
+category_btns.forEach((button) => button.addEventListener('click' , () => {
+  let btn_catgry =  button.dataset.category;
+// console.log(btn_catgry);
+let catgy = products.filter((p) => btn_catgry ===  p.category)
+// console.log(catgy);
+renderProducts(catgy);
+}))
+
 let searchInput = document.getElementById("search");
     searchInput.addEventListener('input' , () => {
       
@@ -21,7 +49,7 @@ let searchInput = document.getElementById("search");
       
     });
     // console.log(matches);
-    renderProducts(matches)
+    renderProducts(matches);
   });
 
 // const prod = [
@@ -37,7 +65,7 @@ const cart = [];
 function renderProducts(p){
     // console.log(p.length);
     let items = document.getElementById("product-list");
-    
+
     
     // console.log(items);
     // items.value = p;
@@ -49,9 +77,9 @@ function renderProducts(p){
     // const cardText =  `<div class="product-card"><p class="product-name">${products[0].name}</p> <p class="product-price">${products[0].price}</p> <p class="product-image">${products[0].emoji}</p> <p class="product-meta">${products[0].category} ${products[0].rating}</p> <button class="add-btn">Add</button> </div>`
     // console.log(cardText)
 
-    let names = p.map(i => `<div class="product-card"><p class="product-name">${i.name}</p> <p class="product-price">${i.price}</p> <p class="product-image">${i.emoji}</p> <p class="product-meta">${i.category} ${i.rating}</p> <button class="add-btn">Add</button> </div>`)
+    let names = p.map(i => `<div class="product-card"><p class="product-name">${i.name}</p> <p class="product-price">${i.price}</p> <p class="product-image">${i.emoji}</p> <p class="product-meta">${i.category} ${i.rating}</p> <button class="add-btn">Add</button> </div>`);
     // console.log(names)
-    let newNames = names.join("")
+    let newNames = names.join("");
     // console.log(newNames)
 
     items.innerHTML = newNames;
