@@ -1,90 +1,108 @@
-const products = [
-  { id: 1, name: "Wireless Headphones", price: 2499, category: "Electronics", rating: 4.5, inStock: true,  emoji: "🎧" },
-  { id: 2, name: "Smart Watch",         price: 5999, category: "Electronics", rating: 4.7, inStock: false, emoji: "⌚" },
-  { id: 3, name: "Bluetooth Speaker",   price: 1899, category: "Electronics", rating: 4.3, inStock: true,  emoji: "🔊" },
-  { id: 4, name: "Running Shoes",       price: 3299, category: "Clothing",    rating: 4.2, inStock: true,  emoji: "👟" },
-  { id: 5, name: "Cotton T-Shirt",      price: 799,  category: "Clothing",    rating: 3.9, inStock: true,  emoji: "👕" },
-  { id: 6, name: "Denim Jacket",        price: 2199, category: "Clothing",    rating: 4.4, inStock: true,  emoji: "🧥" },
-  { id: 7, name: "Coffee Mug",          price: 349,  category: "Home",        rating: 4.8, inStock: true,  emoji: "☕" },
-  { id: 8, name: "Desk Lamp",           price: 1299, category: "Home",        rating: 4.1, inStock: true,  emoji: "💡" }
-];
+  const products = [
+    { id: 1, name: "Wireless Headphones", price: 2499, category: "Electronics", rating: 4.5, inStock: true,  emoji: "🎧" },
+    { id: 2, name: "Smart Watch",         price: 5999, category: "Electronics", rating: 4.7, inStock: false, emoji: "⌚" },
+    { id: 3, name: "Bluetooth Speaker",   price: 1899, category: "Electronics", rating: 4.3, inStock: true,  emoji: "🔊" },
+    { id: 4, name: "Running Shoes",       price: 3299, category: "Clothing",    rating: 4.2, inStock: true,  emoji: "👟" },
+    { id: 5, name: "Cotton T-Shirt",      price: 799,  category: "Clothing",    rating: 3.9, inStock: true,  emoji: "👕" },
+    { id: 6, name: "Denim Jacket",        price: 2199, category: "Clothing",    rating: 4.4, inStock: true,  emoji: "🧥" },
+    { id: 7, name: "Coffee Mug",          price: 349,  category: "Home",        rating: 4.8, inStock: true,  emoji: "☕" },
+    { id: 8, name: "Desk Lamp",           price: 1299, category: "Home",        rating: 4.1, inStock: true,  emoji: "💡" }
+  ];
 
-const allCategories = products.map((p) => p.category);
-// console.log(allCategories);
-let check = allCategories.filter((categoryItem , position) => {
-  // let value = allCategories.indexOf(categoryItem)
-  // console.log(position + " " + categoryItem + " " + value);
-  return allCategories.indexOf(categoryItem) == position;
-  
-  // if(allCategories.indexOf(categoryItem) == )
-  //   return true;
-  
-  // return false;
-});
-// console.log(check);
-let categoryButtons = check.map((item) => `<button class="category-btn" data-category = "${item}">${item}</button>`)
-let c = categoryButtons.join("");
-let category = document.getElementById("category-buttons");
-category.innerHTML = c;
-// console.log(category);
-let category_btns = document.querySelectorAll(".category-btn");
-// console.log(category_btns);
-category_btns.forEach((button) => button.addEventListener('click' , () => {
-  let btn_catgry =  button.dataset.category;
-// console.log(btn_catgry);
-let catgy = products.filter((p) => btn_catgry ===  p.category)
-// console.log(catgy);
-renderProducts(catgy);
-}))
+  let activeCategory = "" ;
+  // console.log(activeCategory )
 
-let searchInput = document.getElementById("search");
-    searchInput.addEventListener('input' , () => {
-      
-      let matches  = products.filter((product)=>{
-        let query = searchInput.value.toLowerCase().trim();
-        if(product.name.toLowerCase().trim().includes(query))
-          return true;
-        
-        return false;
-      
-    });
-    // console.log(matches);
-    renderProducts(matches);
-  });
-
-// const prod = [
-//   { id: 1, name: "Wireless Headphones", price: 2499, category: "Electronics", rating: 4.5, inStock: true,  emoji: "🎧" },
-//   { id: 2, name:  "Smart Watch",         price: 5999, category: "Electronics", rating: 4.7, inStock: false, emoji: "⌚" },
-//   { id: 3, name: "Bluetooth Speaker",   price: 1899, category: "Electronics", rating: 4.3, inStock: true,  emoji: "🔊" },
-// ];
-
-// let prod = products.slice(-7,-1 )
-
-const cart = [];
-
-function renderProducts(p){
-    // console.log(p.length);
-    let items = document.getElementById("product-list");
-
+  const allCategories = products.map((p) => p.category);
+  // console.log(allCategories);
+  let check = allCategories.filter((categoryItem , position) => {
+    // let value = allCategories.indexOf(categoryItem)
+    // console.log(position + " " + categoryItem + " " + value);
+    return allCategories.indexOf(categoryItem) == position;
     
-    // console.log(items);
-    // items.value = p;
-    // console.log(items.value)
-    // let specificItems = document.createElement("p")
-    // // items.appendChild(specificItems)
-    // // specificItems.innerHTML = `<p>${p}</p>`
+    // if(allCategories.indexOf(categoryItem) == )
+    //   return true;
+    
+    // return false;
+  });
+  // console.log(check);
+  let categoryButtons = check.map((item) => `<button class="category-btn" data-category = "${item}">${item}</button>`)
+  let c = categoryButtons.join(""); 
+  let category = document.getElementById("category-buttons");
+  category.innerHTML = c;
+  // console.log(category);
+  let category_btns = document.querySelectorAll(".category-btn");
+  // console.log(category_btns);
+  category_btns.forEach((button) => button.addEventListener('click' , () => {
+    let btn_catgry =  button.dataset.category;
+    activeCategory = button.dataset.category;
+    // console.log(activeCategory)
+  // console.log(btn_catgry);
+  // let catgy = products.filter((p) => btn_catgry ===  p.category)
+  // // console.log(catgy);
+  // renderProducts(catgy);
+  applyFilters();
+  }))
 
-    // const cardText =  `<div class="product-card"><p class="product-name">${products[0].name}</p> <p class="product-price">${products[0].price}</p> <p class="product-image">${products[0].emoji}</p> <p class="product-meta">${products[0].category} ${products[0].rating}</p> <button class="add-btn">Add</button> </div>`
-    // console.log(cardText)
+  let searchInput = document.getElementById("search");
+  let noResults = document.getElementById("no-results");
+  function applyFilters(){
+      let baseList = products
+        if(activeCategory)
+          baseList =  products.filter((p)=>p.category === activeCategory);
+        // console.log(baseList)
+        let matches  = baseList.filter((  baseProduct)=>{
+          let query = searchInput.value.toLowerCase().trim();
+          if(baseProduct.name.toLowerCase().trim().includes(query))
+            return true;
+          
+          return false;
+        
+      });
+      if(matches.length === 0)
+        noResults.hidden = false;
+      else
+        noResults.hidden = true;
 
-    let names = p.map(i => `<div class="product-card"><p class="product-name">${i.name}</p> <p class="product-price">${i.price}</p> <p class="product-image">${i.emoji}</p> <p class="product-meta">${i.category} ${i.rating}</p> <button class="add-btn">Add</button> </div>`);
-    // console.log(names)
-    let newNames = names.join("");
-    // console.log(newNames)
+      // console.log(matches);
+      renderProducts(matches);  
+  }
+      searchInput.addEventListener('input' , () => {
+        applyFilters();
+    });
 
-    items.innerHTML = newNames;
-    // console.log(items.innerHTML)
-}
-  
-renderProducts(products);
-// renderProducts(prod);
+  // const prod = [
+  //   { id: 1, name: "Wireless Headphones", price: 2499, category: "Electronics", rating: 4.5, inStock: true,  emoji: "🎧" },
+  //   { id: 2, name:  "Smart Watch",         price: 5999, category: "Electronics", rating: 4.7, inStock: false, emoji: "⌚" },
+  //   { id: 3, name: "Bluetooth Speaker",   price: 1899, category: "Electronics", rating: 4.3, inStock: true,  emoji: "🔊" },
+  // ];
+
+  // let prod = products.slice(-7,-1 )
+
+  const cart = [];
+
+  function renderProducts(p){
+      // console.log(p.length);
+      let items = document.getElementById("product-list");
+
+      
+      // console.log(items);
+      // items.value = p;
+      // console.log(items.value)
+      // let specificItems = document.createElement("p")
+      // // items.appendChild(specificItems)
+      // // specificItems.innerHTML = `<p>${p}</p>`
+
+      // const cardText =  `<div class="product-card"><p class="product-name">${products[0].name}</p> <p class="product-price">${products[0].price}</p> <p class="product-image">${products[0].emoji}</p> <p class="product-meta">${products[0].category} ${products[0].rating}</p> <button class="add-btn">Add</button> </div>`
+      // console.log(cardText)
+
+      let names = p.map(i => `<div class="product-card"><p class="product-name">${i.name}</p> <p class="product-price">${i.price}</p> <p class="product-image">${i.emoji}</p> <p class="product-meta">${i.category} ${i.rating}</p> <button class="add-btn">Add</button> </div>`);
+      // console.log(names)
+      let newNames = names.join("");
+      // console.log(newNames)
+
+      items.innerHTML = newNames;
+      // console.log(items.innerHTML)
+  }
+    
+  renderProducts(products);
+  // renderProducts(prod);
