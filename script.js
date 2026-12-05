@@ -26,15 +26,21 @@
   });
   // console.log(check);
   let categoryButtons = check.map((item) => `<button class="category-btn" data-category = "${item}">${item}</button>`)
-  let c = categoryButtons.join(""); 
+  let c = categoryButtons.join("");
   let category = document.getElementById("category-buttons");
   category.innerHTML = c;
   // console.log(category);
   let category_btns = document.querySelectorAll(".category-btn");
   // console.log(category_btns);
   category_btns.forEach((button) => button.addEventListener('click' , () => {
-    let btn_catgry =  button.dataset.category;
+    // let btn_catgry =  button.dataset.category;
     activeCategory = button.dataset.category;
+    category_btns.forEach((category_btn)=>{
+      if(category_btn.classList.contains("active")){
+        category_btn.classList.remove('active');
+      }
+    })
+    button.classList.add('active');
     // console.log(activeCategory)
   // console.log(btn_catgry);
   // let catgy = products.filter((p) => btn_catgry ===  p.category)
@@ -64,7 +70,7 @@
         noResults.hidden = true;
 
       // console.log(matches);
-      renderProducts(matches);  
+      renderProducts(matches);
   }
       searchInput.addEventListener('input' , () => {
         applyFilters();
