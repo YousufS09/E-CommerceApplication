@@ -9,6 +9,19 @@
     { id: 8, name: "Desk Lamp",           price: 1299, category: "Home",        rating: 4.1, inStock: true,  emoji: "💡" }
   ];
 
+  let sortElement = document.getElementById('sort')
+  sortElement.addEventListener('change', () => {
+  // console.log(sortElement.value);
+  // const copyOfProducts = [...products];
+  // console.log(copyOfProducts);
+  // console.log(products);
+
+  // copyOfProducts.sort((productCompare1, productCompare2) => productCompare1.price - productCompare2.price);
+  // console.log(copyOfProducts)
+  // renderProducts(copyOfProducts)
+  applyFilters()
+});
+
   let activeCategory = "" ;
   // console.log(activeCategory )
 
@@ -24,8 +37,8 @@
     
     // return false;
   });
-  // console.log(check);
-  let categoryButtons = check.map((item) => `<button class="category-btn" data-category = "${item}">${item}</button>`)
+  //console.log(check);
+  let categoryButtons = check.map((item) => `<button class="category-btn" data-category = "${item}">${item}</button>`);
   let c = categoryButtons.join("");
   let category = document.getElementById("category-buttons");
   category.innerHTML = c;
@@ -52,11 +65,13 @@
   let searchInput = document.getElementById("search");
   let noResults = document.getElementById("no-results");
   function applyFilters(){
+      let sortDropDown = sortElement.value;
+      console.log(sortDropDown);
       let baseList = products
         if(activeCategory)
           baseList =  products.filter((p)=>p.category === activeCategory);
         // console.log(baseList)
-        let matches  = baseList.filter((  baseProduct)=>{
+        let matches  = baseList.filter((baseProduct)=>{
           let query = searchInput.value.toLowerCase().trim();
           if(baseProduct.name.toLowerCase().trim().includes(query))
             return true;
@@ -68,9 +83,20 @@
         noResults.hidden = false;
       else
         noResults.hidden = true;
+      let copyOfMatches = [...matches];
+      console.log(copyOfMatches);
 
+      if(sortDropDown == "price-asc")
+        copyOfMatches.sort((productCompare1, productCompare2) => productCompare1.price - productCompare2.price);
+      else if(sortDropDown == "price-desc")
+        copyOfMatches.sort((productCompare1, productCompare2) => productCompare2.price - productCompare1.price);
+      else  if(sortDropDown == "rating")
+        copyOfMatches.sort((productCompare1, productCompare2) => productCompare2.rating - productCompare1.rating);
+      // else
+        
+      
       // console.log(matches);
-      renderProducts(matches);
+      renderProducts(copyOfMatches);
   }
       searchInput.addEventListener('input' , () => {
         applyFilters();
