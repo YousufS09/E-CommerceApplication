@@ -9,6 +9,48 @@
     { id: 8, name: "Desk Lamp",           price: 1299, category: "Home",        rating: 4.1, inStock: true,  emoji: "💡" }
   ];
 
+  let items = document.getElementById("product-list");
+  console.log(items);
+  items.addEventListener('click' , ((event)=> {
+    // console.log(event.target.tagName);
+    // console.log(event);
+    let current = event.target;
+    while(current != null){
+      console.log(current.className);
+      current = current.parentElement;
+    }
+    
+    console.log("target:", event.target, "| listener on:", event.currentTarget)
+    let close = event.target.closest(".add-btn");
+    
+    if(close === null){
+      return null ;
+    }
+
+    let buttonId = Number(close.dataset.id);
+    // Number(buttonId);
+    console.log(typeof buttonId);
+
+    let product = products.find((prod)=> {
+      console.log(typeof prod.id);
+      return prod.id === buttonId});
+      
+    let existing = cart.find((cartItem) => {
+      console.log(typeof cartItem.id);
+      return cartItem.id === buttonId;
+    })
+    
+    if(existing){
+      existing.qty += 1
+    }
+    else{
+      cart.push({id : product.id , name : product.name , price : product.price , qty : 1});
+    }
+   
+    renderCart()
+  }))
+
+  
   let sortElement = document.getElementById('sort')
   sortElement.addEventListener('change', () => {
   // console.log(sortElement.value);
@@ -111,11 +153,24 @@
   // let prod = products.slice(-7,-1 )
 
   const cart = [];
+  let emptyMessage = document.getElementById("empty-msg");
+  function renderCart(){
+    let cartItems = document.getElementById("cart-items");
+    let newCart = cart.map( i=> `<div> <p>${i.name}</p> <p>${i.qty}</p></div>`)
+  
+  let joinedNewCart = newCart.join('');
+  cartItems.innerHTML = joinedNewCart;
+
+  if(cart.length === 0)
+    emptyMessage.hidden = false;
+  else 
+    emptyMessage.hidden = true;
+  }
 
   function renderProducts(p){
       // console.log(p.length);
-      let items = document.getElementById("product-list");
-
+      
+      
       
       // console.log(items);
       // items.value = p;
@@ -127,7 +182,7 @@
       // const cardText =  `<div class="product-card"><p class="product-name">${products[0].name}</p> <p class="product-price">${products[0].price}</p> <p class="product-image">${products[0].emoji}</p> <p class="product-meta">${products[0].category} ${products[0].rating}</p> <button class="add-btn">Add</button> </div>`
       // console.log(cardText)
 
-      let names = p.map(i => `<div class="product-card"><p class="product-name">${i.name}</p> <p class="product-price">${i.price}</p> <p class="product-image">${i.emoji}</p> <p class="product-meta">${i.category} ${i.rating}</p> <button class="add-btn">Add</button> </div>`);
+      let names = p.map(i => `<div class="product-card"><p class="product-name">${i.name}</p> <p class="product-price">${i.price}</p> <p class="product-image">${i.emoji}</p> <p class="product-meta">${i.category} ${i.rating}</p> <button class="add-btn" data-id="${i.id}">Add</button> </div>`);
       // console.log(names)
       let newNames = names.join("");
       // console.log(newNames)
@@ -137,4 +192,4 @@
   }
     
   renderProducts(products);
-  // renderProducts(prod);
+
