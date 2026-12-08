@@ -156,20 +156,33 @@
   let emptyMessage = document.getElementById("empty-msg");
   function renderCart(){
     let cartItems = document.getElementById("cart-items");
-    let newCart = cart.map( i=> `<div> <p>${i.name}</p> <p>${i.qty}</p></div>`)
+    let newCart = cart.map( i=> `<div> <p>${i.name}</p> <p>${i.qty}</p></div>`);
   
-  let joinedNewCart = newCart.join('');
-  cartItems.innerHTML = joinedNewCart;
+    let joinedNewCart = newCart.join('');
+    cartItems.innerHTML = joinedNewCart;
 
-  if(cart.length === 0)
-    emptyMessage.hidden = false;
-  else 
-    emptyMessage.hidden = true;
-  }
+    if(cart.length === 0)
+      emptyMessage.hidden = false;
+    else 
+      emptyMessage.hidden = true;
+
+    
+    
+    const count =cart.reduce((sum,item) => sum + item.qty,0);
+    const cart_count = document.getElementById("cart-count");
+    cart_count.textContent = count; 
+    console.log("Count: " +  cart_count.textContent);
+    const totalPrice = cart.reduce((sum,item) => sum + item.price * item.qty,0);
+    console.log("totalPrice: " + totalPrice);
+
+    const cartTotalPrice = document.getElementById("cart-total");
+    cartTotalPrice.textContent = totalPrice.toFixed(2);
+    console.log(cartTotalPrice.textContent);
+}
 
   function renderProducts(p){
       // console.log(p.length);
-      
+        
       
       
       // console.log(items);
