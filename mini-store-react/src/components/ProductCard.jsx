@@ -5,7 +5,7 @@ return(
     {name}
     {price.toFixed(2)}
     {emoji}
-    <button type="button" disabled = {!inStock}>Add to Cart</button>
+    <button type="button" disabled = {!inStock} onClick={handleAddToCart}>Add to Cart</button>
     </div>
 );
 }
